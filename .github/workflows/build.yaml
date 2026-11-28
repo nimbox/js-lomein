@@ -9,6 +9,6 @@ on:
       - 'main'
 
 jobs:
-  call-node-build:
-    uses: nimbox/build-tools/.github/workflows/node-build.yaml@main
+  call-pnpm-build:
+    uses: nimbox/build-tools/.github/workflows/pnpm-build.yaml@main
     secrets: inherit

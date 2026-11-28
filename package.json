@@ -1,6 +1,18 @@
 {
   "name": "@nimbox/js-lomein",
   "version": "0.1.0",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.23.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24",
+      "onFail": "error"
+    }
+  },
   "type": "module",
   "description": "A medly of typescript functions used everywhere.",
   "author": "Ricardo Marimon",
@@ -26,15 +38,13 @@
   ],
   "scripts": {
     "check": "tsc --noEmit",
-    "build": "rm -rf dist/* && npm run build:types && rollup -c",
+    "build": "rm -rf dist/* && pnpm run build:types && rollup -c",
     "build:types": "tsc -p tsconfig.types.json --emitDeclarationOnly --declaration --outDir dist/types",
-    "build:watch": "rm -rf dist/* && npm run build:types && rollup -cw",
-    "build:yalc": "rm -rf dist/* && npm run build:types && rollup -c && yalc publish",
-    "build:watch:yalc": "rm -rf dist/* && npm run build:types && rollup -cw -p ./yalc.js",
+    "build:watch": "rm -rf dist/* && pnpm run build:types && rollup -cw",
     "test": "vitest run"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com/@nimbox"
+    "registry": "https://npm.pkg.github.com"
   },
   "peerDependencies": {
     "lodash": "^4"
@@ -44,7 +54,6 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.0",
     "@types/lodash": "^4.17.21",
-    "execa": "^9.6.1",
     "rollup": "^4.62.2",
     "rollup-plugin-filesize": "^10.0.0",
     "tslib": "^2.8.1",

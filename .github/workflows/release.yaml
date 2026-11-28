@@ -6,6 +6,6 @@ on:
       - 'v*.*.*'
 
 jobs:
-  call-node-release:
-    uses: nimbox/build-tools/.github/workflows/node-release.yaml@main
+  call-pnpm-release:
+    uses: nimbox/build-tools/.github/workflows/pnpm-release.yaml@main
     secrets: inherit
